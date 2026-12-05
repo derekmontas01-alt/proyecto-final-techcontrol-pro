@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Categorías | TechControl Pro{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Nueva categoría de equipos</h2>
+    <p class="subtitle">Clasifica los tipos de activos tecnológicos disponibles en TechControl Pro.</p>
+
+    <form id="categoria-form" method="POST" action="{{ url_for('categorias') }}" novalidate>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="cat-nombre">Nombre de categoría</label>
+                <input type="text" id="cat-nombre" name="nombre" placeholder="Ej. Redes y Routers">
+            </div>
+
+            <div class="form-group">
+                <label for="cat-descripcion">Descripción (opcional)</label>
+                <input type="text" id="cat-descripcion" name="descripcion" placeholder="Breve descripción">
+            </div>
+        </div>
+
+        <button type="submit" id="btn-crear-categoria" class="btn btn-primary">Registrar categoría</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Categorías registradas</h2>
+    <div class="table-wrapper">
+        <table id="tabla-categorias">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripción</th>
+                    <th>Fecha de creación</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if categorias %}
+                    {% for cat in categorias %}
+                    <tr>
+                        <td>{{ cat.id }}</td>
+                        <td>{{ cat.nombre }}</td>
+                        <td>{{ cat.descripcion or 'Sin descripción' }}</td>
+                        <td>{{ cat.creado_en }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="empty-state">No hay categorías registradas.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

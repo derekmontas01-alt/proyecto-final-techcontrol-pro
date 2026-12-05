@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión | TechControl Pro{% endblock %}
+
+{% block content %}
+<div class="card login-card">
+    <h1>TechControl Pro</h1>
+    <p class="subtitle">Control de inventario tecnológico y alertas de stock</p>
+
+    <form id="login-form" method="POST" action="{{ url_for('login') }}" novalidate>
+        <div class="form-group">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" placeholder="Ej. admin">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña">
+        </div>
+
+        <button type="submit" id="btn-login" class="btn btn-primary btn-block">Iniciar sesión</button>
+    </form>
+</div>
+{% endblock %}

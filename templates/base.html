@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TechControl Pro{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if session.get('user_id') %}
+    <nav class="navbar">
+        <a href="{{ url_for('dashboard') }}" class="navbar-brand">TechControl Pro</a>
+        <div class="nav-links">
+            <a id="nav-dashboard" href="{{ url_for('dashboard') }}">Inventario</a>
+            <a id="nav-categorias" href="{{ url_for('categorias') }}">Categorías</a>
+            <a id="nav-movimientos" href="{{ url_for('movimientos') }}">Movimientos</a>
+            {% if session.get('rol') == 'Administrador' %}
+            <a id="nav-usuarios" href="{{ url_for('usuarios') }}">Usuarios</a>
+            {% endif %}
+        </div>
+        <div class="user-info">
+            <span id="user-badge">{{ session.get('username') }} <span class="role-badge">{{ session.get('rol') }}</span></span>
+            <a id="btn-logout" href="{{ url_for('logout') }}" class="btn-logout">Cerrar sesión</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div id="flash-messages" class="flash-container">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
